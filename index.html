@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Capacitación - Intervenciones Especiales Zonas Críticas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #8B0000;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.6);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #FF4500 0%, #FF6347 100%);
+            box-shadow: 0 6px 20px rgba(255, 69, 0, 0.6);
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #8B0000;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #8B0000;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #B22222;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: #fffafa;
+            border-left: 4px solid #8B0000;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-warning {
+            border-left-color: #FF4500;
+            background: #fff8f0;
+        }
+
+        .card-success {
+            border-left-color: #228B22;
+            background: #f0fff0;
+        }
+
+        .card-info {
+            border-left-color: #1E90FF;
+            background: #f0f8ff;
+        }
+
+        .card-critical {
+            border-left-color: #DC143C;
+            background: #fff0f5;
+        }
+
+        .seccion-card {
+            background: linear-gradient(135deg, #fffafa 0%, #ffe4e1 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .seccion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        .seccion-card h3 {
+            margin-top: 0;
+            color: #8B0000;
+        }
+
+        .seccion-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #8B0000;
+        }
+
+        .seccion-details.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 1000px; }
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "✓ ";
+            color: #228B22;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        .error-list li:before {
+            content: "✗ ";
+            color: #FF4500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .ejemplo {
+            background: #fff9e6;
+            border: 2px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .ejemplo h4 {
+            color: #d4a500;
+            margin-top: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .badge-obligatorio {
+            background: #FF4500;
+            color: white;
+        }
+
+        .badge-opcional {
+            background: #1E90FF;
+            color: white;
+        }
+
+        .badge-condicional {
+            background: #9370DB;
+            color: white;
+        }
+
+        .badge-critico {
+            background: #DC143C;
+            color: white;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #8B0000;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.3);
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .nav-tab {
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #228B22 0%, #32CD32 100%);
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+        
+        .localidad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .localidad-card {
+            background: #fffafa;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #8B0000;
+        }
+        
+        .localidad-card h4 {
+            color: #8B0000;
+            margin-top: 0;
+        }
+        
+        .programa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .programa-card {
+            background: #f8f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #1E90FF;
+        }
+        
+        .pregunta-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 3px solid #8B0000;
+        }
+        
+        .perfil-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .perfil-card {
+            background: #fff0f5;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .riesgo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .riesgo-card {
+            background: #fff8f0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Guía de Capacitación - Intervenciones Especiales</h1>
+            <p>Fichas de Levantamiento para Contextos Críticos y Poblaciones Específicas</p>
+            <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Barranquilla - Zonas de Alta Conflictividad</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('introduccion')">🏠 Introducción</button>
+            <button class="nav-tab" onclick="showSection('protocolos')">🛡️ Protocolos Seguridad</button>
+            <button class="nav-tab" onclick="showSection('contexto')">📍 Contexto Crítico</button>
+            <button class="nav-tab" onclick="showSection('secciones')">📝 Secciones Formulario</button>
+            <button class="nav-tab" onclick="showSection('poblaciones')">👥 Poblaciones Vulnerables</button>
+            <button class="nav-tab" onclick="showSection('emergencias')">🚨 Protocolos Emergencia</button>
+            <button class="nav-tab" onclick="showSection('faq')">❓ FAQ</button>
+            <button class="nav-tab" onclick="showSection('contacto')">📞 Contacto</button>
+        </div>
+
+        <!-- SECCIÓN: INTRODUCCIÓN -->
+        <div id="introduccion" class="content-section active">
+            <h2>📖 Introducción al Programa</h2>
+            
+            <div class="card card-critical">
+                <h3>⚠️ Formulario para Zonas de Alta Conflictividad</h3>
+                <p>Instrumento para identificar factores de riesgo, violencias y vulnerabilidades en barrios críticos que requieren atención prioritaria. La información es CONFIDENCIAL y se usa para diseñar intervenciones focalizadas que protejan a la población vulnerable.</p>
+            </div>
+
+            <h3>Objetivos del Diagnóstico en Zonas Críticas</h3>
+            <div class="card card-success">
+                <h4>Objetivo General</h4>
+                <p>Identificar y caracterizar situaciones de alta conflictividad en barrios críticos de Barranquilla para diseñar intervenciones especiales que protejan a la población vulnerable y reduzcan los factores de riesgo.</p>
+            </div>
+
+            <h4>Objetivos Específicos:</h4>
+            <ul class="checklist">
+                <li>Identificar niveles y tipos de violencia en territorios críticos</li>
+                <li>Detectar presencia y control de grupos armados o pandillas</li>
+                <li>Caracterizar poblaciones en situación de vulnerabilidad</li>
+                <li>Mapear puntos y horarios de alto riesgo</li>
+                <li>Evaluar relación comunidad-autoridades</li>
+                <li>Identificar redes comunitarias de protección</li>
+                <li>Priorizar acciones de intervención urgente</li>
+            </ul>
+
+            <h3>Características del Formulario</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div class="card">
+                    <h4 style="color: #8B0000;">⏱️ Duración</h4>
+                    <p><strong>4-5 minutos</strong><br>Diagnóstico rápido en contextos críticos</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #8B0000;">👥 Participantes</h4>
+                    <p><strong>Población en riesgo</strong><br>Jóvenes, líderes, residentes, comerciantes</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #8B0000;">📍 Aplicación</h4>
+                    <p><strong>Zonas críticas</strong><br>Barrios de alta conflictividad</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: #8B0000;">🔒 Seguridad</h4>
+                    <p><strong>Protocolos especiales</strong><br>Máxima confidencialidad</p>
+                </div>
+            </div>
+
+            <div class="card card-warning" style="margin-top: 30px;">
+                <h4>⚠️ Diferencias con Otros Programas</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Entornos Seguros</th>
+                            <th>Intervenciones Especiales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Contexto</strong></td>
+                            <td>Espacios públicos generales</td>
+                            <td>Zonas de alta conflictividad</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nivel de Riesgo</strong></td>
+                            <td>Medio - Bajo</td>
+                            <td>Alto - Muy Alto</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enfoque</strong></td>
+                            <td>Recuperación territorial</td>
+                            <td>Protección de población vulnerable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Protocolos</strong></td>
+                            <td>Estándar</td>
+                            <td>Especiales de seguridad</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Respuesta</strong></td>
+                            <td>Intervenciones programadas</td>
+                            <td>Acciones inmediatas y focalizadas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: PROTOCOLOS SEGURIDAD -->
+        <div id="protocolos" class="content-section">
+            <h2>🛡️ Protocolos de Seguridad para Zonas Críticas</h2>
+
+            <div class="card card-critical">
+                <h3>🚨 PROTOCOLO DE SEGURIDAD PARA ENCUESTADORES</h3>
+                <p><strong>Este formulario se aplica EXCLUSIVAMENTE en contextos de alta conflictividad. Su seguridad es lo primero.</strong></p>
+            </div>
+
+            <h3>Fases de la Intervención con Seguridad</h3>
+
+            <div class="seccion-card" onclick="toggleSeccion('fase-preparacion')">
+                <h3>📋 Fase 1: Preparación y Coordinación</h3>
+                <p>Planificación segura de la intervención en zona crítica</p>
+                <div id="fase-preparacion" class="seccion-details">
+                    <h4>Actividades Clave:</h4>
+                    <ul>
+                        <li>Coordinación previa con Policía y autoridades locales</li>
+                        <li>Identificación de líderes comunitarios de confianza</li>
+                        <li>Establecimiento de rutas seguras de acceso y salida</li>
+                        <li>Definición de horarios seguros para la intervención</li>
+                        <li>Preparación de código de intervención: IE-BAQ-2025-XXX</li>
+                        <li>Revisión de alertas tempranas del territorio</li>
+                    </ul>
+                    
+                    <div class="card card-warning">
+                        <h4>📋 Checklist de Seguridad - Preparación</h4>
+                        <ul class="checklist">
+                            <li>Coordinación con autoridades verificada</li>
+                            <li>Líderes comunitarios identificados</li>
+                            <li>Rutas seguras establecidas</li>
+                            <li>Horarios seguros definidos</li>
+                            <li>Dispositivo de comunicación verificado</li>
+                            <li>Plan de contingencia activado</li>
+                            <li>Equipo de apoyo identificado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-card" onclick="toggleSeccion('fase-ejecucion')">
+                <h3>🔄 Fase 2: Ejecución con Seguridad</h3>
+                <p>Aplicación del formulario en contexto controlado</p>
+                <div id="fase-ejecucion" class="seccion-details">
+                    <h4>Actividades Clave:</h4>
+                    <ul>
+                        <li>Acompañamiento de líder comunitario o autoridad</li>
+                        <li>Presentación clara y transparente del objetivo</li>
+                        <li>Garantía de confidencialidad y anonimato</li>
+                        <li>Aplicación en lugares seguros y controlados</li>
+                        <li>Monitoreo constante del entorno</li>
+                        <li>Tiempo máximo de intervención: 5 minutos</li>
+                        <li>Salida coordinada del territorio</li>
+                    </ul>
+                    
+                    <div class="ejemplo">
+                        <h4>✅ Presentación en Contexto Crítico</h4>
+                        <p><strong>"Buenos días/tardes, soy [nombre] del programa de intervenciones especiales de Barranquilla. Estamos recogiendo información para diseñar programas que protejan a la comunidad y mejoren la seguridad. Su participación es voluntaria, confidencial y toma solo 5 minutos. ¿Podría ayudarnos?"</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-card" onclick="toggleSeccion('fase-contingencia')">
+                <h3>🚨 Fase 3: Protocolos de Contingencia</h3>
+                <p>Manejo de situaciones de riesgo durante la aplicación</p>
+                <div id="fase-contingencia" class="seccion-details">
+                    <h4>Señales de Alerta - Suspender Inmediatamente:</h4>
+                    <ul class="error-list">
+                        <li>Presencia de enfrentamientos armados cercanos</li>
+                        <li>Amenazas directas o indirectas a encuestador</li>
+                        <li>Hostigamiento por grupos armados</li>
+                        <li>Restricción de movilidad en el territorio</li>
+                        <li>Cambio abrupto en el comportamiento de la comunidad</li>
+                    </ul>
+                    
+                    <div class="card card-critical">
+                        <h4>🚨 Acciones Inmediatas en Situación de Riesgo</h4>
+                        <ul>
+                            <li><strong>Suspender inmediatamente</strong> la actividad</li>
+                            <li><strong>Activar protocolo de salida segura</strong></li>
+                            <li><strong>Contactar equipo de apoyo</strong> y autoridades</li>
+                            <li><strong>No confrontar</strong> bajo ninguna circunstancia</li>
+                            <li><strong>Proteger integridad física</strong> como prioridad</li>
+                            <li><strong>Reportar situación</strong> a coordinación</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Indicadores de Zona de Alto Riesgo</h3>
+            <div class="riesgo-grid">
+                <div class="riesgo-card">
+                    <h4>🔴 ALTO RIESGO</h4>
+                    <ul class="error-list">
+                        <li>Enfrentamientos armados activos</li>
+                        <li>Control territorial por grupos armados</li>
+                        <li>Toques de queda no oficiales</li>
+                        <li>Presencia de minas o artefactos</li>
+                        <li>Restricción total de movilidad</li>
+                    </ul>
+                    <p><strong>Acción: NO INGRESAR</strong></p>
+                </div>
+                
+                <div class="riesgo-card">
+                    <h4>🟡 RIESGO MEDIO</h4>
+                    <ul>
+                        <li>Tensiones entre grupos identificadas</li>
+                        <li>Presencia limitada de autoridades</li>
+                        <li>Alto índice de delincuencia</li>
+                        <li>Algunas restricciones de movilidad</li>
+                        <li>Comunidad con temor evidente</li>
+                    </ul>
+                    <p><strong>Acción: INGRESO CON PROTOCOLOS ESPECIALES</strong></p>
+                </div>
+                
+                <div class="riesgo-card">
+                    <h4>🟢 RIESGO CONTROLADO</h4>
+                    <ul class="checklist">
+                        <li>Presencia activa de autoridades</li>
+                        <li>Líderes comunitarios organizados</li>
+                        <li>Acceso sin restricciones</li>
+                        <li>Comunidad colaborativa</li>
+                        <li>Alertas tempranas activas</li>
+                    </ul>
+                    <p><strong>Acción: INGRESO CON PRECAUCIONES</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: CONTEXTO CRÍTICO -->
+        <div id="contexto" class="content-section">
+            <h2>📍 Contexto de Zonas Críticas en Barranquilla</h2>
+
+            <h3>Caracterización de Barrios Críticos</h3>
+            <div class="card card-info">
+                <h4>¿Qué define una Zona Crítica?</h4>
+                <p>Territorios donde se presentan múltiples factores de riesgo simultáneos que generan alta victimización y vulnerabilidad para la población:</p>
+                <ul>
+                    <li>Control territorial por grupos armados ilegales</li>
+                    <li>Altos índices de homicidios y violencia armada</li>
+                    <li>Presencia de economías ilegales organizadas</li>
+                    <li>Desplazamiento forzado intraurbano</li>
+                    <li>Limitado acceso institucional</li>
+                    <li>Vulneración sistemática de derechos</li>
+                </ul>
+            </div>
+
+            <h3>Localidades con Zonas Críticas Identificadas</h3>
+            <div class="localidad-grid">
+                <div class="localidad-card">
+                    <h4>🏙️ Metropolitana</h4>
+                    <p><strong>Barrios críticos:</strong> 7 de Abril, Carrizal, Las Gardenias, Santo Domingo</p>
+                    <p><strong>Problemáticas:</strong> Combos, microtráfico, enfrentamientos</p>
+                </div>
+                <div class="localidad-card">
+                    <h4>🌅 Suroriente</h4>
+                    <p><strong>Barrios críticos:</strong> La Luz, Los Trupillos, El Bosque</p>
+                    <p><strong>Problemáticas:</strong> Pandillas, extorsión, violencia armada</p>
+                </div>
+                <div class="localidad-card">
+                    <h4>🌇 Suroccidente</h4>
+                    <p><strong>Barrios críticos:</strong> San Isidro, Alfonso López, Rebolo</p>
+                    <p><strong>Problemáticas:</strong> Control territorial, reclutamiento</p>
+                </div>
+            </div>
+
+            <h3>Perfiles de Participantes en Zonas Críticas</h3>
+            <div class="perfil-grid">
+                <div class="perfil-card">
+                    <h4>👦 Jóvenes del Barrio</h4>
+                    <p>12-24 años en situación de riesgo</p>
+                </div>
+                <div class="perfil-card">
+                    <h4>👨‍💼 Líderes Comunitarios</h4>
+                    <p>JAC, gestores, líderes naturales</p>
+                </div>
+                <div class="perfil-card">
+                    <h4>🏘️ Residentes Adultos</h4>
+                    <p>Población afectada por violencia</p>
+                </div>
+                <div class="perfil-card">
+                    <h4>🏪 Comerciantes</h4>
+                    <p>Afectados por extorsión y robos</p>
+                </div>
+            </div>
+
+            <h3>Problemáticas Críticas Identificadas</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="card card-warning">
+                    <h4>🔫 Violencias Activas</h4>
+                    <ul>
+                        <li>Enfrentamientos armados entre grupos</li>
+                        <li>Homicidios y amenazas de muerte</li>
+                        <li>Extorsión sistemática ("vacunas")</li>
+                        <li>Linchamientos y justicia por mano propia</li>
+                        <li>Violencia intrafamiliar generalizada</li>
+                        <li>Reclutamiento forzado de jóvenes</li>
+                    </ul>
+                </div>
+                <div class="card card-warning">
+                    <h4>⚠️ Factores de Vulnerabilidad</h4>
+                    <ul>
+                        <li>Control territorial por grupos armados</li>
+                        <li>Microtráfico y economías ilegales</li>
+                        <li>Desplazamiento forzado intraurbano</li>
+                        <li>Desconfianza en autoridades</li>
+                        <li>Redes comunitarias debilitadas</li>
+                        <li>Acceso limitado a servicios básicos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: SECCIONES FORMULARIO -->
+        <div id="secciones" class="content-section">
+            <h2>📝 Secciones del Formulario - Zonas Críticas</h2>
+
+            <h3>Sección 1: Identificación del Contexto (1 minuto)</h3>
+            <div class="card">
+                <div class="pregunta-item">
+                    <h4>P1-P2: Fecha y Código <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Formato:</strong> IE-BAQ-2025-XXX | <strong>Propósito:</strong> Trazabilidad segura</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P3-P4: Localidad y Barrio Crítico <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Precisión:</strong> Específico | <strong>Uso:</strong> Focalización de intervenciones</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P5: Perfil del Encuestado <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Importancia:</strong> Análisis diferenciado | <strong>Confidencialidad:</strong> Sin identificación</p>
+                </div>
+            </div>
+
+            <h3>Sección 2: Conflictividad y Violencia (2 minutos)</h3>
+            <div class="card">
+                <div class="pregunta-item">
+                    <h4>P6: Nivel de Conflictividad <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Escala:</strong> 1-5 | <strong>Indicador:</strong> Termómetro de crisis</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P7: Problemáticas de Violencia <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Enfoque:</strong> Hasta 3 opciones | <strong>Estrategia:</strong> Priorización de emergencias</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P8: Presencia Grupos Armados <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Sensibilidad:</strong> Alta | <strong>Protocolo:</strong> No profundizar detalles</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P9: Microtráfico <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Enfoque:</strong> Presencia, no detalles | <strong>Seguridad:</strong> Evitar especificaciones</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P10: Población Vulnerable <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Propósito:</strong> Protección diferenciada | <strong>Uso:</strong> Rutas específicas</p>
+                </div>
+            </div>
+
+            <h3>Sección 3: Percepción de Seguridad y Riesgo (1 minuto)</h3>
+            <div class="card">
+                <div class="pregunta-item">
+                    <h4>P11: Percepción de Seguridad <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Escala:</strong> 1-5 | <strong>Indicador:</strong> Clima territorial</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P12: Puntos de Alto Riesgo <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Precaución:</strong> No pedir ubicaciones exactas | <strong>Uso:</strong> Mapeo general</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P13: Horarios de Riesgo <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Propósito:</strong> Programación segura | <strong>Uso:</strong> Intervenciones horario-específicas</p>
+                </div>
+            </div>
+
+            <h3>Sección 4-5: Institucionalidad y Propuestas (1 minuto)</h3>
+            <div class="card">
+                <div class="pregunta-item">
+                    <h4>P14: Relación con Autoridades <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Diagnóstico:</strong> Confianza institucional | <strong>Estrategia:</strong> Reconstrucción</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P15: Redes Comunitarias <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Indicador:</strong> Resiliencia comunitaria | <strong>Estrategia:</strong> Fortalecimiento</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P16: Acciones Prioritarias <span class="badge badge-obligatorio">Obligatorio</span></h4>
+                    <p><strong>Enfoque:</strong> Soluciones comunitarias | <strong>Valor:</strong> Conocimiento local</p>
+                </div>
+                
+                <div class="pregunta-item">
+                    <h4>P17: Observaciones <span class="badge badge-opcional">Opcional</span></h4>
+                    <p><strong>Propósito:</strong> Contexto adicional | <strong>Seguridad:</strong> Sin datos identificables</p>
+                </div>
+            </div>
+
+            <div class="card card-critical">
+                <h3>⚠️ PRECAUCIONES EN PREGUNTAS SENSIBLES</h3>
+                <ul>
+                    <li><strong>NO preguntar</strong> nombres de grupos armados o líderes</li>
+                    <li><strong>NO solicitar</strong> ubicaciones exactas de puntos críticos</li>
+                    <li><strong>NO indagar</strong> en detalles operativos de grupos</li>
+                    <li><strong>NO presionar</strong> si hay resistencia a responder</li>
+                    <li><strong>SIEMPRE garantizar</strong> confidencialidad y anonimato</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: POBLACIONES VULNERABLES -->
+        <div id="poblaciones" class="content-section">
+            <h2>👥 Poblaciones Vulnerables en Zonas Críticas</h2>
+
+            <h3>Poblaciones con Protección Especial</h3>
+            <div class="programa-grid">
+                <div class="programa-card">
+                    <h4>👦 Niños, Niñas y Adolescentes</h4>
+                    <p><strong>Riesgos:</strong> Reclutamiento, violencia, explotación</p>
+                    <ul>
+                        <li>Protección especial según Ley 1098/2006</li>
+                        <li>Rutas de restablecimiento de derechos</li>
+                        <li>Espacios protectores temporales</li>
+                        <li>Atención psicospecializada</li>
+                    </ul>
+                </div>
+                
+                <div class="programa-card">
+                    <h4>👩 Mujeres y Niñas</h4>
+                    <p><strong>Riesgos:</strong> Violencia sexual, explotación, VBG</p>
+                    <ul>
+                        <li>Rutas de atención en violencias</li>
+                        <li>Casas refugio y albergues</li>
+                        <li>Atención psicosocial especializada</li>
+                        <li>Programas de autonomía económica</li>
+                    </ul>
+                </div>
+                
+                <div class="programa-card">
+                    <h4>🏳️‍🌈 Población LGBTIQ+</h4>
+                    <p><strong>Riesgos:</strong> Violencia por prejuicio, discriminación</p>
+                    <ul>
+                        <li>Rutas de atención diferenciadas</li>
+                        <li>Albergues especializados</li>
+                        <li>Acompañamiento psicosocial</li>
+                        <li>Capacitación a autoridades</li>
+                    </ul>
+                </div>
+                
+                <div class="programa-card">
+                    <h4>👴 Adultos Mayores</h4>
+                    <p><strong>Riesgos:</strong> Abandono, violencia, desplazamiento</p>
+                    <ul>
+                        <li>Rutas de protección especial</li>
+                        <li>Centros de día y albergues</li>
+                        <li>Atención médica prioritaria</li>
+                        <li>Programas de cuidado</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Rutas de Protección Específicas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Población</th>
+                        <th>Ruta de Protección</th>
+                        <th>Contacto Específico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Niños/Niñas</strong></td>
+                        <td>ICBF - Restablecimiento derechos</td>
+                        <td>Línea 141</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mujeres víctimas VBG</strong></td>
+                        <td>Comisaría de Familia - Rutas VBG</td>
+                        <td>Línea 155</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Población LGBTIQ+</strong></td>
+                        <td>Secretaría de Gobierno - Enfoque diferencial</td>
+                        <td>318 123 4567</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Adultos Mayores</strong></td>
+                        <td>Personería - Protección adulto mayor</td>
+                        <td>385 5555 ext. 123</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Líderes Comunitarios</strong></td>
+                        <td>Programa de Protección - UNP</td>
+                        <td>01 8000 111 898</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Indicadores de Vulnerabilidad Crítica</h3>
+            <div class="card card-warning">
+                <ul class="error-list">
+                    <li><strong>Desplazamiento forzado intraurbano</strong> - Familias que huyen de violencia</li>
+                    <li><strong>Confinamiento</strong> - Restricción de movilidad por grupos armados</li>
+                    <li><strong>Reclutamiento forzado</strong> - Niños y jóvenes obligados a ingresar a grupos</li>
+                    <li><strong>Violencia sexual sistemática</strong> - Como arma de guerra o control</li>
+                    <li><strong>Acceso humanitario limitado</strong> - Sin servicios básicos ni atención</li>
+                    <li><strong>Amenazas colectivas</strong> - A comunidades o grupos específicos</li>
+                </ul>
+            </div>
+
+            <div class="card card-critical">
+                <h3>🚨 ACTIVACIÓN INMEDIATA DE RUTAS</h3>
+                <p><strong>Si identifica alguna de estas situaciones durante la aplicación:</strong></p>
+                <ol>
+                    <li><strong>Suspender inmediatamente</strong> la encuesta</li>
+                    <li><strong>Activar protocolo de seguridad</strong> personal</li>
+                    <li><strong>Contactar autoridades competentes</strong> según la ruta</li>
+                    <li><strong>Reportar situación crítica</strong> a coordinación</li>
+                    <li><strong>No actuar por cuenta propia</strong> en protección</li>
+                    <li><strong>Documentar situación</strong> sin poner en riesgo a víctimas</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: PROTOCOLOS EMERGENCIA -->
+        <div id="emergencias" class="content-section">
+            <h2>🚨 Protocolos de Emergencia y Respuesta</h2>
+
+            <div class="card card-critical">
+                <h3>🚨 PROTOCOLO DE EMERGENCIA - SITUACIONES CRÍTICAS</h3>
+                <p><strong>Estos protocolos se activan ÚNICAMENTE en situaciones de riesgo inminente para la vida o integridad de las personas.</strong></p>
+            </div>
+
+            <h3>Situaciones que Activan Protocolos de Emergencia</h3>
+            <div class="riesgo-grid">
+                <div class="riesgo-card">
+                    <h4>🔴 EMERGENCIA ALTA</h4>
+                    <ul class="error-list">
+                        <li>Enfrentamientos armados activos</li>
+                        <li>Amenazas directas a encuestador</li>
+                        <li>Secuestro o retención</li>
+                        <li>Atentados con artefactos explosivos</li>
+                        <li>Desplazamiento masivo en curso</li>
+                    </ul>
+                    <p><strong>Acción: EVACUACIÓN INMEDIATA</strong></p>
+                </div>
+                
+                <div class="riesgo-card">
+                    <h4>🟡 EMERGENCIA MEDIA</h4>
+                    <ul>
+                        <li>Toque de queda no oficial</li>
+                        <li>Bloqueos de vías por grupos</li>
+                        <li>Hostigamiento a encuestador</li>
+                        <li>Restricción severa de movilidad</li>
+                        <li>Amenazas a comunidad</li>
+                    </ul>
+                    <p><strong>Acción: SUSPENSIÓN Y SALIDA SEGURA</strong></p>
+                </div>
+                
+                <div class="riesgo-card">
+                    <h4>🟢 ALERTA PREVENTIVA</h4>
+                    <ul>
+                        <li>Tensión creciente en el territorio</li>
+                        <li>Presencia inusual de grupos</li>
+                        <li>Cambio en dinámicas comunitarias</li>
+                        <li>Información de inteligencia</li>
+                        <li>Alertas tempranas activadas</li>
+                    </ul>
+                    <p><strong>Acción: REFUERZO DE PROTOCOLOS</strong></p>
+                </div>
+            </div>
+
+            <h3>Protocolo de Evacuación Inmediata</h3>
+            <div class="card">
+                <ol>
+                    <li><strong>ACTIVAR ALERTA</strong> - Comunicar situación a coordinación</li>
+                    <li><strong>SUSPENDER ACTIVIDAD</strong> - Interrumpir inmediatamente encuesta</li>
+                    <li><strong>BUSCAR REFUGIO SEGURO</strong> - Lugar protegido cercano</li>
+                    <li><strong>CONTACTAR AUTORIDADES</strong> - Policía, ejército según contexto</li>
+                    <li><strong>EJECUTAR RUTA DE SALIDA</strong> - Según plan establecido</li>
+                    <li><strong>CONFIRMAR SEGURIDAD</strong> - Al llegar a punto seguro</li>
+                    <li><strong>REPORTAR SITUACIÓN</strong> - Detalles a coordinación</li>
+                </ol>
+            </div>
+
+            <h3>Contactos de Emergencia</h3>
+            <div class="contact-info">
+                <h3 style="color: white; margin-top: 0;">📞 CONTACTOS DE EMERGENCIA</h3>
+                <p><span class="icon">🚨</span> <strong>Emergencias Generales:</strong> 123</p>
+                <p><span class="icon">📧</span> <strong>Correo Emergencias:</strong> emergencias.oscc@barranquilla.gov.co</p>
+                <p><span class="icon">📱</span> <strong>OSCC Barranquilla:</strong> 385 5555</p>
+                <p><span class="icon">👮</span> <strong>Policía Nacional:</strong> 112</p>
+                <p><span class="icon">🚑</span> <strong>Ambulancias:</strong> 125</p>
+                <p><span class="icon">👩</span> <strong>Línea Mujer:</strong> 155</p>
+                <p><span class="icon">👶</span> <strong>Línea Infancia:</strong> 141</p>
+            </div>
+
+            <h3>Kit de Emergencia para Encuestadores</h3>
+            <div class="card card-warning">
+                <h4>🎒 CONTENIDO MÍNIMO DEL KIT DE EMERGENCIA</h4>
+                <ul class="checklist">
+                    <li>Teléfono celular con carga completa</li>
+                    <li>Lista de contactos de emergencia impresa</li>
+                    <li>Chaleco identificativo removible</li>
+                    <li>Silbato de emergencia</li>
+                    <li>Linterna pequeña</li>
+                    <li>Botiquín básico de primeros auxilios</li>
+                    <li>Agua y snack energético</li>
+                    <li>Dinero en efectivo para transporte</li>
+                    <li>Copia del protocolo de seguridad</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: FAQ -->
+        <div id="faq" class="content-section">
+            <h2>❓ Preguntas Frecuentes (FAQ) - Zonas Críticas</h2>
+
+            <h3>Seguridad Personal</h3>
+            <div class="card">
+                <h4>P: ¿Qué hago si me siento en riesgo durante la aplicación?</h4>
+                <p><strong>R:</strong> Suspenda inmediatamente, active protocolo de salida segura y contacte a coordinación. Su seguridad es primero.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Puedo negarme a ingresar a una zona que considero muy peligrosa?</h4>
+                <p><strong>R:</strong> SÍ. Su criterio de seguridad personal es fundamental. Reporte la situación y espere nuevas instrucciones.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Qué hago si me piden identificación por grupos armados?</h4>
+                <p><strong>R:</strong> Muestre su identificación oficial, explique brevemente su labor humanitaria/informativa, no confronte y reporte inmediatamente.</p>
+            </div>
+
+            <h3>Manejo de Información Sensible</h3>
+            <div class="card">
+                <h4>P: ¿Qué hago si me comparten información sobre actividades ilegales?</h4>
+                <p><strong>R:</strong> Registre la información de manera genérica sin detalles identificables. NO actúe como autoridad ni prometa acciones.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Cómo manejo preguntas sobre ubicaciones específicas de grupos?</h4>
+                <p><strong>R:</strong> NO pregunte ubicaciones exactas. Use categorías generales: "¿Hay presencia en el sector?" en lugar de "¿Dónde exactamente?"</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Qué hago si identifico una situación de reclutamiento forzado?</h4>
+                <p><strong>R:</strong> Active inmediatamente la ruta de protección de ICBF (Línea 141). NO se acerque ni enfrente a los reclutadores.</p>
+            </div>
+
+            <h3>Protocolos Específicos</h3>
+            <div class="card">
+                <h4>P: ¿Puedo aplicar el formulario sin acompañamiento en zonas críticas?</h4>
+                <p><strong>R:</strong> NO. En zonas críticas siempre debe haber acompañamiento de líder comunitario o autoridad.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Qué hago si la comunidad me pide ayuda inmediata para una situación crítica?</h4>
+                <p><strong>R:</strong> Active las rutas de emergencia correspondientes. NO prometa soluciones inmediatas ni actúe fuera de sus protocolos.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Cómo manejo el estrés y trauma en estos contextos?</h4>
+                <p><strong>R:</strong> Participe en los espacios de contención emocional del programa. Reporte situaciones que le afecten psicológicamente.</p>
+            </div>
+
+            <h3>Ética y Confidencialidad</h3>
+            <div class="card">
+                <h4>P: ¿Qué garantías de confidencialidad puedo ofrecer en contextos de miedo?</h4>
+                <p><strong>R:</strong> Explique claramente que NO se recopilan nombres, que la información es agregada y que su seguridad es prioridad.</p>
+            </div>
+
+            <div class="card">
+                <h4>P: ¿Qué hago si me ofrecen información a cambio de beneficios?</h4>
+                <p><strong>R:</strong> Explique amablemente que no puede ofrecer beneficios a cambio de información. Mantenga la neutralidad.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: CONTACTO -->
+        <div id="contacto" class="content-section">
+            <h2>📞 Soporte y Contacto - Intervenciones Especiales</h2>
+
+            <div class="contact-info">
+                <h3 style="color: white; margin-top: 0;">Programa Intervenciones Especiales Barranquilla</h3>
+                <p><span class="icon">📧</span> <a href="mailto:intervenciones.especiales@barranquilla.gov.co">intervenciones.especiales@barranquilla.gov.co</a></p>
+                <p><span class="icon">📱</span> Línea Emergencias OSCC: 385 5555</p>
+                <p><span class="icon">🚨</span> Emergencias 24/7: 123</p>
+                <p><span class="icon">🌐</span> Oficina para la Seguridad y Convivencia Ciudadana</p>
+            </div>
+
+            <h3>Responsables por Componente de Intervención</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>Responsable</th>
+                        <th>Contacto Emergencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Seguridad y Protocolos</td>
+                        <td>Coordinador de Seguridad</td>
+                        <td>seguridad.intervenciones@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Protección Poblacional</td>
+                        <td>Coordinador de Protección</td>
+                        <td>proteccion.intervenciones@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Análisis de Riesgo</td>
+                        <td>Coordinador de Inteligencia</td>
+                        <td>analisis.intervenciones@barranquilla.gov.co</td>
+                    </tr>
+                    <tr>
+                        <td>Contención Psicosocial</td>
+                        <td>Coordinador Psicosocial</td>
+                        <td>psicosocial.intervenciones@barranquilla.gov.co</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card card-info" style="margin-top: 30px;">
+                <h3>📋 Checklist Final de Seguridad</h3>
+                <ul class="checklist">
+                    <li>Coordinación con autoridades verificada</li>
+                    <li>Acompañamiento de líder comunitario confirmado</li>
+                    <li>Rutas seguras de acceso y salida establecidas</li>
+                    <li>Horarios seguros definidos y respetados</li>
+                    <li>Kit de emergencia completo y accesible</li>
+                    <li>Comunicación con coordinación activa</li>
+                    <li>Protocolos de contingencia revisados</li>
+                    <li>Contactos de emergencia disponibles</li>
+                    <li>Código de intervención asignado (IE-BAQ-2025-XXX)</li>
+                    <li>Salida segura del territorio confirmada</li>
+                </ul>
+            </div>
+
+            <div class="card card-success" style="margin-top: 20px; text-align: center;">
+                <h3>🎯 Mensaje Final</h3>
+                <p style="font-size: 1.2em; line-height: 1.8;">
+                    <strong>Su labor en zonas de alta conflictividad es fundamental para proteger a la población más vulnerable y diseñar intervenciones que salvan vidas.</strong>
+                </p>
+                <p style="font-size: 1.1em; margin-top: 15px;">
+                    Cada diagnóstico en contextos críticos ayuda a identificar riesgos inminentes, activar rutas de protección, priorizar intervenciones urgentes y construir estrategias que protejan a la comunidad.
+                </p>
+                <p style="font-size: 1.3em; color: #228B22; font-weight: bold; margin-top: 20px;">
+                    ¡Su seguridad es primero! Trabajemos juntos para construir entornos más seguros en Barranquilla.
+                </p>
+            </div>
+
+            <div class="card card-critical" style="margin-top: 20px; text-align: center;">
+                <h3>🚨 RECUERDE SIEMPRE</h3>
+                <p style="font-size: 1.1em; line-height: 1.6;">
+                    <strong>En contextos de alta conflictividad, su seguridad personal es la prioridad número uno.</strong><br>
+                    Ninguna información justifica poner en riesgo su vida o integridad física.<br>
+                    Si siente que está en peligro, suspenda inmediatamente y active los protocolos de seguridad.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remover clase active de todos los tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Activar el tab correspondiente
+            event.target.classList.add('active');
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleSeccion(seccionId) {
+            const seccionDetails = document.getElementById(seccionId);
+            seccionDetails.classList.toggle('active');
+        }
+
+        // Funcionalidad de búsqueda
+        function searchContent(query) {
+            const sections = document.querySelectorAll('.content-section');
+            const searchTerm = query.toLowerCase();
+
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
